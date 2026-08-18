@@ -1,4 +1,4 @@
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://custom-lead-estimate-engines.onrender.com/api';
 
 /**
  * Helper to perform fetch with JSON handling & error parsing
