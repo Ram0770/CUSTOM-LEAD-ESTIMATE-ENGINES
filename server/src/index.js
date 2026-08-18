@@ -8,10 +8,12 @@ const apiRoutes = require('./routes/api');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS configuration
-const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+// CORS configuration supporting Vercel deployment, local dev, and custom client URLs
 app.use(cors({
-  origin: allowedOrigin,
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like server-to-server, curl, health checks) or any web origin
+    return callback(null, true);
+  },
   credentials: true
 }));
 
