@@ -1,8 +1,8 @@
 import React from 'react';
-import { Hash, Check, HelpCircle } from 'lucide-react';
+import { Hash, Check, Sparkles } from 'lucide-react';
 
 /**
- * Reusable Numeric Input Component
+ * Zippay Fintech Numeric Input Component
  */
 export function NumberInput({ question, value, onChange, error }) {
   const handleChange = (e) => {
@@ -12,9 +12,9 @@ export function NumberInput({ question, value, onChange, error }) {
 
   return (
     <div className="space-y-2">
-      <div className="relative flex items-center rounded-xl bg-slate-900/70 border border-slate-700/80 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20 transition-all overflow-hidden">
+      <div className="relative flex items-center rounded-2xl bg-slate-900/90 border border-white/10 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all overflow-hidden shadow-inner">
         <div className="pl-4 pr-2 text-slate-400">
-          <Hash className="w-5 h-5" />
+          <Hash className="w-5 h-5 text-emerald-400" />
         </div>
         <input
           type="number"
@@ -24,42 +24,42 @@ export function NumberInput({ question, value, onChange, error }) {
           value={value ?? ''}
           onChange={handleChange}
           placeholder={`Enter ${question.unit ? `${question.unit}` : 'number'}...`}
-          className="w-full py-3.5 pr-4 bg-transparent text-white font-semibold text-lg focus:outline-none placeholder:text-slate-500"
+          className="w-full py-4 pr-4 bg-transparent text-white font-bold text-xl focus:outline-none placeholder:text-slate-600 tracking-tight"
         />
         {question.unit && (
-          <span className="px-4 py-3.5 bg-slate-800/80 border-l border-slate-700 text-sky-400 font-medium text-sm select-none">
+          <span className="px-5 py-4 bg-slate-800/80 border-l border-white/10 text-emerald-400 font-bold text-sm tracking-wide select-none">
             {question.unit}
           </span>
         )}
       </div>
 
       {(question.min !== null || question.max !== null) && (
-        <div className="flex justify-between items-center text-xs text-slate-400 px-1">
+        <div className="flex justify-between items-center text-xs text-slate-400 font-medium px-1">
           {question.min !== null && (
-            <span>Min: {question.min.toLocaleString()} {question.unit}</span>
+            <span>Min limit: <strong className="text-slate-200">{question.min.toLocaleString()} {question.unit}</strong></span>
           )}
           {question.max !== null && (
-            <span>Max: {question.max.toLocaleString()} {question.unit}</span>
+            <span>Max limit: <strong className="text-slate-200">{question.max.toLocaleString()} {question.unit}</strong></span>
           )}
         </div>
       )}
 
       {error && (
-        <p className="text-rose-400 text-xs font-medium pl-1 animate-fadeIn">{error}</p>
+        <p className="text-rose-400 text-xs font-semibold pl-1 animate-fade-in">{error}</p>
       )}
     </div>
   );
 }
 
 /**
- * Reusable Select/Radio Options Input Component
+ * Zippay Fintech Select Tile Input Component
  */
 export function SelectInput({ question, value, onChange, error }) {
   const options = question.options || [];
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {options.map((opt) => {
           const isSelected = String(value) === String(opt.value);
           return (
@@ -68,21 +68,21 @@ export function SelectInput({ question, value, onChange, error }) {
               type="button"
               id={`opt-${question.key}-${opt.value}`}
               onClick={() => onChange(opt.value)}
-              className={`relative flex items-center justify-between p-4 rounded-xl text-left border transition-all duration-200 cursor-pointer ${
+              className={`relative flex items-center justify-between p-4 sm:p-5 rounded-2xl text-left transition-all duration-200 cursor-pointer ${
                 isSelected
-                  ? 'bg-sky-950/60 border-sky-500 text-white shadow-lg shadow-sky-950/50 ring-1 ring-sky-500'
-                  : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-800/50'
+                  ? 'zippay-card-active text-white'
+                  : 'bg-slate-900/60 border border-white/5 text-slate-300 hover:border-white/20 hover:bg-slate-800/50'
               }`}
             >
-              <span className="font-medium pr-3 text-sm sm:text-base leading-snug">
+              <span className="font-bold text-sm sm:text-base leading-snug tracking-tight pr-3">
                 {opt.label}
               </span>
-              <div className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
+              <div className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all shrink-0 ${
                 isSelected
-                  ? 'bg-sky-500 border-sky-500 text-slate-950'
-                  : 'border-slate-700 bg-slate-900'
+                  ? 'bg-gradient-to-r from-emerald-400 to-cyan-500 border-emerald-400 text-slate-950 shadow-md shadow-emerald-500/30'
+                  : 'border-slate-700 bg-slate-950/80'
               }`}>
-                {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                {isSelected && <Check className="w-4 h-4 stroke-[3]" />}
               </div>
             </button>
           );
@@ -90,24 +90,30 @@ export function SelectInput({ question, value, onChange, error }) {
       </div>
 
       {error && (
-        <p className="text-rose-400 text-xs font-medium pl-1 animate-fadeIn">{error}</p>
+        <p className="text-rose-400 text-xs font-semibold pl-1 animate-fade-in">{error}</p>
       )}
     </div>
   );
 }
 
 /**
- * Dynamic Question Field Renderer
+ * Dynamic Question Card Wrapper
  */
 export function DynamicQuestionField({ question, value, onChange, error }) {
   if (!question) return null;
 
   return (
-    <div className="glass-panel p-6 sm:p-8 rounded-2xl space-y-4 shadow-xl border border-slate-800">
-      <div className="flex items-start justify-between gap-4">
-        <label htmlFor={`input-${question.key}`} className="block text-lg sm:text-xl font-bold text-white leading-snug">
+    <div className="zippay-card p-6 sm:p-8 rounded-3xl space-y-5 animate-fade-in">
+      <div className="space-y-1">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
+            {question.type} question
+          </span>
+        </div>
+        <label htmlFor={`input-${question.key}`} className="block text-xl sm:text-2xl font-extrabold text-white leading-tight tracking-tight">
           {question.label}
-          {question.required && <span className="text-sky-400 ml-1.5">*</span>}
+          {question.required && <span className="text-emerald-400 ml-1.5">*</span>}
         </label>
       </div>
 

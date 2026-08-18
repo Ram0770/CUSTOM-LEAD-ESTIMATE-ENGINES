@@ -14,7 +14,10 @@ import {
   Mail,
   User,
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  Sparkles,
+  TrendingUp,
+  Award
 } from 'lucide-react';
 
 export default function PublicEstimator() {
@@ -23,7 +26,7 @@ export default function PublicEstimator() {
   const [fetchError, setFetchError] = useState(null);
 
   // Form step state
-  const [currentStep, setCurrentStep] = useState(0); // 0 to questions.length = questions, questions.length = contact, questions.length + 1 = result
+  const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [contact, setContact] = useState({ name: '', phone: '', email: '' });
   const [fieldErrors, setFieldErrors] = useState({});
@@ -57,7 +60,6 @@ export default function PublicEstimator() {
   const questions = config?.questions || [];
   const business = config?.business || { name: 'Northline Roofing & Exteriors', region: 'Columbus, OH', currency: 'USD' };
 
-  // Current question
   const isQuestionStep = currentStep < questions.length;
   const isContactStep = currentStep === questions.length;
   const isResultStep = currentStep === questions.length + 1;
@@ -175,37 +177,35 @@ export default function PublicEstimator() {
     }).format(val);
   };
 
-  // Loading State UI
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
         <div className="relative">
-          <div className="w-16 h-16 rounded-full border-4 border-sky-500/20 border-t-sky-500 animate-spin"></div>
-          <Calculator className="w-6 h-6 text-sky-400 absolute inset-0 m-auto" />
+          <div className="w-16 h-16 rounded-full border-4 border-emerald-500/20 border-t-emerald-400 animate-spin"></div>
+          <Calculator className="w-6 h-6 text-emerald-400 absolute inset-0 m-auto" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-xl font-bold text-white">Loading Roofing Estimator...</h3>
-          <p className="text-sm text-slate-400">Fetching pricing configuration from Northline Roofing & Exteriors</p>
+          <h3 className="text-xl font-extrabold text-white">Loading Zippay Estimator...</h3>
+          <p className="text-xs text-slate-400">Fetching live pricing parameters from MongoDB</p>
         </div>
       </div>
     );
   }
 
-  // Error Loading Config UI
   if (fetchError) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center p-6">
-        <div className="glass-panel max-w-md w-full p-8 rounded-2xl text-center space-y-6 border border-rose-500/30">
-          <div className="w-14 h-14 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto">
+        <div className="zippay-card max-w-md w-full p-8 rounded-3xl text-center space-y-6 border-rose-500/30">
+          <div className="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mx-auto">
             <AlertCircle className="w-8 h-8" />
           </div>
           <div className="space-y-2">
             <h3 className="text-xl font-bold text-white">Connection Error</h3>
-            <p className="text-sm text-slate-300">{fetchError}</p>
+            <p className="text-xs text-slate-300">{fetchError}</p>
           </div>
           <button
             onClick={loadConfig}
-            className="w-full py-3 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold transition-all shadow-lg shadow-sky-600/30"
+            className="w-full py-3.5 px-6 rounded-2xl zippay-button-primary text-slate-950 font-extrabold text-sm"
           >
             Retry Connection
           </button>
@@ -215,38 +215,55 @@ export default function PublicEstimator() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-8">
-      {/* Business Header */}
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs sm:text-sm font-medium">
-          <Building2 className="w-4 h-4" />
-          <span>{business.name}</span>
+    <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+      {/* Zippay Hero Banner */}
+      <div className="text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-white/10 text-xs font-semibold">
+          <Building2 className="w-3.5 h-3.5 text-emerald-400" />
+          <span className="text-slate-200">{business.name}</span>
           <span className="text-slate-600">•</span>
-          <MapPin className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-slate-300">{business.region}</span>
+          <MapPin className="w-3 h-3 text-cyan-400" />
+          <span className="text-slate-400">{business.region}</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Instant Roofing Cost Estimator
+
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Roofing Estimate <span className="zippay-gradient-text">Engine</span>
         </h1>
-        <p className="text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
-          Get an accurate, personalized estimate range for your roofing project in seconds.
+        <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto font-medium">
+          Get an instant, data-driven cost estimation for your roofing replacement or repair in Columbus, OH.
         </p>
+
+        {/* Zippay Fintech Quick Badges */}
+        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+          <div className="p-3 rounded-2xl bg-slate-900/60 border border-white/5 text-center">
+            <TrendingUp className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Server Calc</span>
+          </div>
+          <div className="p-3 rounded-2xl bg-slate-900/60 border border-white/5 text-center">
+            <Sparkles className="w-4 h-4 text-cyan-400 mx-auto mb-1" />
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Live MongoDB</span>
+          </div>
+          <div className="p-3 rounded-2xl bg-slate-900/60 border border-white/5 text-center">
+            <Award className="w-4 h-4 text-indigo-400 mx-auto mb-1" />
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Version #{config.config_version}</span>
+          </div>
+        </div>
       </div>
 
-      {/* Progress Bar (Visible during questions & contact) */}
+      {/* Progress Bar Track */}
       {!isResultStep && (
-        <div className="space-y-2">
-          <div className="flex justify-between text-xs font-semibold text-slate-400 px-1">
+        <div className="space-y-2 max-w-xl mx-auto">
+          <div className="flex justify-between text-xs font-bold text-slate-400 px-1">
             <span>
               {isQuestionStep ? `Step ${currentStep + 1} of ${questions.length + 1}` : 'Final Step'}
             </span>
-            <span>
-              {Math.round(((currentStep + 1) / (questions.length + 1)) * 100)}% Complete
+            <span className="text-emerald-400">
+              {Math.round(((currentStep + 1) / (questions.length + 1)) * 100)}% Completed
             </span>
           </div>
-          <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div className="w-full h-2.5 rounded-full bg-slate-900 border border-white/5 overflow-hidden p-0.5">
             <div 
-              className="h-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all duration-300 rounded-full"
+              className="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 transition-all duration-300 rounded-full shadow-lg shadow-emerald-500/50"
               style={{ width: `${((currentStep + 1) / (questions.length + 1)) * 100}%` }}
             />
           </div>
@@ -268,23 +285,23 @@ export default function PublicEstimator() {
               type="button"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm transition-all ${
+              className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all ${
                 currentStep === 0
                   ? 'opacity-0 pointer-events-none'
-                  : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300'
+                  : 'bg-slate-900/80 border border-white/10 hover:bg-slate-800 text-slate-300'
               }`}
             >
               <ArrowLeft className="w-4 h-4" />
-              Back
+              Previous
             </button>
 
             <button
               type="button"
               onClick={handleNext}
-              className="flex items-center gap-2 px-7 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-600/30 transition-all ml-auto hover:translate-x-0.5"
+              className="flex items-center gap-2.5 px-8 py-3.5 rounded-2xl zippay-button-primary text-slate-950 font-extrabold text-sm tracking-wide shadow-lg shadow-emerald-500/25 ml-auto"
             >
-              Continue
-              <ArrowRight className="w-4 h-4" />
+              Continue Step
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
         </div>
@@ -292,94 +309,92 @@ export default function PublicEstimator() {
 
       {/* CONTACT CAPTURE STEP */}
       {isContactStep && (
-        <form onSubmit={handleSubmitEstimate} className="glass-panel p-6 sm:p-8 rounded-2xl space-y-6 shadow-xl border border-slate-800">
+        <form onSubmit={handleSubmitEstimate} className="zippay-card p-6 sm:p-10 rounded-3xl space-y-6 animate-fade-in">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-6 h-6 text-sky-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+              <ShieldCheck className="w-4 h-4" />
+              Final Step
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               Where should we send your estimate?
             </h2>
-            <p className="text-sm text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-400">
               Provide your details to calculate and view your official estimate range.
             </p>
           </div>
 
           {submitError && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-300 text-sm">
+            <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-rose-300 text-xs font-medium">
               <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">{submitError}</p>
-              </div>
+              <span>{submitError}</span>
             </div>
           )}
 
           <div className="space-y-4">
-            {/* Name */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Full Name <span className="text-sky-400">*</span>
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                Full Name <span className="text-emerald-400">*</span>
               </label>
-              <div className="relative flex items-center rounded-xl bg-slate-900/70 border border-slate-700 focus-within:border-sky-500">
+              <div className="relative flex items-center rounded-2xl bg-slate-900/90 border border-white/10 focus-within:border-emerald-400">
                 <User className="w-5 h-5 text-slate-400 ml-4 shrink-0" />
                 <input
                   type="text"
                   value={contact.name}
                   onChange={(e) => handleContactChange('name', e.target.value)}
-                  placeholder="e.g. John Doe"
-                  className="w-full p-3.5 bg-transparent text-white font-medium focus:outline-none placeholder:text-slate-500"
+                  placeholder="John Doe"
+                  className="w-full p-4 bg-transparent text-white font-bold focus:outline-none placeholder:text-slate-600"
                 />
               </div>
               {fieldErrors.name && (
-                <p className="text-rose-400 text-xs font-medium mt-1 pl-1">{fieldErrors.name}</p>
+                <p className="text-rose-400 text-xs font-semibold mt-1 pl-1">{fieldErrors.name}</p>
               )}
             </div>
 
-            {/* Phone */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Phone Number <span className="text-sky-400">*</span>
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                Phone Number <span className="text-emerald-400">*</span>
               </label>
-              <div className="relative flex items-center rounded-xl bg-slate-900/70 border border-slate-700 focus-within:border-sky-500">
+              <div className="relative flex items-center rounded-2xl bg-slate-900/90 border border-white/10 focus-within:border-emerald-400">
                 <Phone className="w-5 h-5 text-slate-400 ml-4 shrink-0" />
                 <input
                   type="tel"
                   value={contact.phone}
                   onChange={(e) => handleContactChange('phone', e.target.value)}
-                  placeholder="e.g. (614) 555-0199"
-                  className="w-full p-3.5 bg-transparent text-white font-medium focus:outline-none placeholder:text-slate-500"
+                  placeholder="(614) 555-0199"
+                  className="w-full p-4 bg-transparent text-white font-bold focus:outline-none placeholder:text-slate-600"
                 />
               </div>
               {fieldErrors.phone && (
-                <p className="text-rose-400 text-xs font-medium mt-1 pl-1">{fieldErrors.phone}</p>
+                <p className="text-rose-400 text-xs font-semibold mt-1 pl-1">{fieldErrors.phone}</p>
               )}
             </div>
 
-            {/* Email */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Email Address <span className="text-sky-400">*</span>
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                Email Address <span className="text-emerald-400">*</span>
               </label>
-              <div className="relative flex items-center rounded-xl bg-slate-900/70 border border-slate-700 focus-within:border-sky-500">
+              <div className="relative flex items-center rounded-2xl bg-slate-900/90 border border-white/10 focus-within:border-emerald-400">
                 <Mail className="w-5 h-5 text-slate-400 ml-4 shrink-0" />
                 <input
                   type="email"
                   value={contact.email}
                   onChange={(e) => handleContactChange('email', e.target.value)}
-                  placeholder="e.g. john@example.com"
-                  className="w-full p-3.5 bg-transparent text-white font-medium focus:outline-none placeholder:text-slate-500"
+                  placeholder="john@example.com"
+                  className="w-full p-4 bg-transparent text-white font-bold focus:outline-none placeholder:text-slate-600"
                 />
               </div>
               {fieldErrors.email && (
-                <p className="text-rose-400 text-xs font-medium mt-1 pl-1">{fieldErrors.email}</p>
+                <p className="text-rose-400 text-xs font-semibold mt-1 pl-1">{fieldErrors.email}</p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-800">
+          <div className="flex items-center justify-between gap-4 pt-4 border-t border-white/10">
             <button
               type="button"
               onClick={handleBack}
               disabled={submitting}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition-all"
+              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900/80 border border-white/10 hover:bg-slate-800 text-slate-300 font-bold text-xs uppercase tracking-wider"
             >
               <ArrowLeft className="w-4 h-4" />
               Back
@@ -388,7 +403,7 @@ export default function PublicEstimator() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-base shadow-xl shadow-sky-600/30 transition-all hover:scale-[1.02] disabled:opacity-50"
+              className="flex items-center gap-2.5 px-9 py-4 rounded-2xl zippay-button-primary text-slate-950 font-extrabold text-sm tracking-wide shadow-xl shadow-emerald-500/30 disabled:opacity-50"
             >
               {submitting ? (
                 <>
@@ -398,7 +413,7 @@ export default function PublicEstimator() {
               ) : (
                 <>
                   Calculate Estimate
-                  <CheckCircle2 className="w-5 h-5" />
+                  <CheckCircle2 className="w-5 h-5 stroke-[2.5]" />
                 </>
               )}
             </button>
@@ -408,43 +423,46 @@ export default function PublicEstimator() {
 
       {/* ESTIMATE RESULT STEP */}
       {isResultStep && estimateResult && (
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl space-y-8 text-center border border-sky-500/30 shadow-2xl shadow-sky-950/50 animate-fadeIn">
-          <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center mx-auto shadow-inner">
-            <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
+        <div className="zippay-card p-8 sm:p-12 rounded-3xl space-y-8 text-center border-emerald-500/40 animate-fade-in shadow-glow-emerald">
+          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/40">
+            <CheckCircle2 className="w-12 h-12 stroke-[2.5]" />
           </div>
 
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">
-              Estimated Roofing Cost
+            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-4 py-1.5 rounded-full border border-emerald-500/20">
+              Estimated Roofing Cost Range
             </span>
-            
-            <div className="text-4xl sm:text-5xl font-black text-white tracking-tight pt-2">
+
+            <div className="text-4xl sm:text-6xl font-black tracking-tight text-white zippay-gradient-text pt-2">
               {formatCurrency(estimateResult.estimate_low, estimateResult.currency)} – {formatCurrency(estimateResult.estimate_high, estimateResult.currency)}
             </div>
 
-            <p className="text-slate-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed pt-1">
-              This estimated range is based on your specified roof dimensions, selected materials, and height factors.
+            <p className="text-slate-300 text-xs sm:text-sm max-w-md mx-auto font-medium leading-relaxed">
+              Calculated live using MongoDB Config Version #{estimateResult.config_version} for {business.name}.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-left space-y-2 text-xs text-slate-400">
-            <div className="flex justify-between items-center text-slate-300 font-semibold border-b border-slate-800 pb-2">
+          {/* Breakdown Widget */}
+          <div className="p-6 rounded-2xl bg-slate-950/80 border border-white/10 text-left space-y-3 text-xs">
+            <div className="flex justify-between items-center text-slate-200 font-bold border-b border-white/10 pb-3">
               <span>Prepared for {contact.name}</span>
-              <span>{business.name}</span>
+              <span className="text-emerald-400">{business.name}</span>
             </div>
-            <p>Config Version: #{estimateResult.config_version} • Pricing Currency: {estimateResult.currency}</p>
-            <p>Our team at Northline Roofing & Exteriors ({business.region}) will review your submission and contact you at {contact.phone} to schedule a detailed site inspection.</p>
+            <div className="grid grid-cols-2 gap-2 text-slate-400 pt-1">
+              <div>Roof Area: <strong className="text-white">{estimateResult.breakdown?.roof_area} sq ft</strong></div>
+              <div>Base Rate: <strong className="text-white">${estimateResult.breakdown?.material_rate}/sq ft</strong></div>
+              <div>Tear Off: <strong className="text-white">${estimateResult.breakdown?.tear_off_rate}/sq ft</strong></div>
+              <div>Flat Permit Fee: <strong className="text-white">${estimateResult.breakdown?.permit_fee}</strong></div>
+            </div>
           </div>
 
-          <div className="pt-2">
-            <button
-              onClick={handleRestart}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm transition-all"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Calculate Another Estimate
-            </button>
-          </div>
+          <button
+            onClick={handleRestart}
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-slate-900/90 border border-white/10 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider transition-all"
+          >
+            <RotateCcw className="w-4 h-4 text-emerald-400" />
+            Calculate Another Estimate
+          </button>
         </div>
       )}
     </div>
