@@ -7,7 +7,7 @@ const mockConfigV3 = {
   config_version: 3,
   business: {
     name: 'Northline Roofing & Exteriors',
-    region: 'Columbus, OH',
+    region: 'Hyderabad, Telangana',
     currency: 'USD'
   },
   questions: [

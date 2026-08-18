@@ -23,7 +23,7 @@ const QuestionSchema = new mongoose.Schema({
 
 const BusinessSchema = new mongoose.Schema({
   name: { type: String, required: true, default: 'Northline Roofing & Exteriors' },
-  region: { type: String, required: true, default: 'Columbus, OH' },
+  region: { type: String, required: true, default: 'Hyderabad, Telangana' },
   currency: { type: String, required: true, default: 'USD' }
 }, { _id: false });
 

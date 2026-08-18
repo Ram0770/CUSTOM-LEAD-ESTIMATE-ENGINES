@@ -104,7 +104,7 @@ async function updateConfig(req, res) {
     // Construct new Config document
     const newConfigData = {
       config_version: nextVersion,
-      business: payload.business || (latestConfig ? latestConfig.business : { name: 'Northline Roofing & Exteriors', region: 'Columbus, OH', currency: 'USD' }),
+      business: payload.business || (latestConfig ? latestConfig.business : { name: 'Northline Roofing & Exteriors', region: 'Hyderabad, Telangana', currency: 'USD' }),
       questions: payload.questions,
       modifiers: payload.modifiers || (latestConfig ? latestConfig.modifiers : { waste_factor: 0.10, permit_flat_fee: 350, range_spread_pct: 12 }),
       is_active: true

@@ -66,7 +66,7 @@ export default function AdminDashboard() {
                 </span>
               </div>
               <p className="text-xs text-slate-600 hidden sm:block font-medium">
-                Columbus, OH • Live MongoDB Management Panel
+                Hyderabad, Telangana • Live MongoDB Management Panel
               </p>
             </div>
           </div>

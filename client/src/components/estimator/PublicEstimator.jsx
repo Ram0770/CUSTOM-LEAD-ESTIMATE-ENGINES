@@ -58,7 +58,7 @@ export default function PublicEstimator() {
   };
 
   const questions = config?.questions || [];
-  const business = config?.business || { name: 'Northline Roofing & Exteriors', region: 'Columbus, OH', currency: 'USD' };
+  const business = config?.business || { name: 'Northline Roofing & Exteriors', region: 'Hyderabad, Telangana', currency: 'USD' };
 
   const isQuestionStep = currentStep < questions.length;
   const isContactStep = currentStep === questions.length;
@@ -230,7 +230,7 @@ export default function PublicEstimator() {
           Roofing Cost <span className="zippay-gradient-text">Calculator</span>
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto font-semibold">
-          Get an instant, data-driven cost estimation for your roofing replacement or repair in Columbus, OH.
+          Get an instant, data-driven cost estimation for your roofing replacement or repair in Hyderabad, Telangana.
         </p>
 
         {/* Badges */}

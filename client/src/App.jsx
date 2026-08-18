@@ -25,7 +25,7 @@ function AppLayout() {
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 block -mt-0.5 font-medium">
-                Columbus, OH
+                Hyderabad, Telangana
               </span>
             </div>
           </Link>

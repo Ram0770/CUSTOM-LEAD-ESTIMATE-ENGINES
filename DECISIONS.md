@@ -1,7 +1,7 @@
 # Engineering Decision Record (DECISIONS.md)
 
 **Project**: Config-Driven Roofing Estimator & Owner Panel  
-**Company**: Northline Roofing & Exteriors (Columbus, OH)  
+**Company**: Northline Roofing & Exteriors (Hyderabad, Telangana)  
 **Author**: Candidate  
 
 ---

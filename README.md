@@ -1,6 +1,6 @@
 # Config-Driven Roofing Estimator & Owner Panel
 
-**Production-Quality Full-Stack Take-Home Project for Northline Roofing & Exteriors** (Columbus, OH)
+**Production-Quality Full-Stack Take-Home Project for Northline Roofing & Exteriors** (Hyderabad, Telangana)
 
 Built for Wantace SDE Intern Take-Home Assessment.
 
