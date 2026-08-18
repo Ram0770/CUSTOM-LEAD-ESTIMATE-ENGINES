@@ -7,22 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        fintech: {
-          bg: '#080C14',
-          card: '#0F172A',
-          cardHover: '#1E293B',
-          accent: '#10B981',
-          accentGlow: '#06B6D4',
-          border: 'rgba(255, 255, 255, 0.08)',
+        cream: {
+          50: '#fcfaf7',
+          100: '#f5f0e6',
+          200: '#e8dec9',
+          300: '#d9caab',
+          900: '#2b2315',
         },
-        emerald: {
-          450: '#10b981',
+        fintech: {
+          lightBg: '#f5f0e6',
+          card: '#ffffff',
+          accent: '#059669',
+          accentCyan: '#0284c7',
         }
       },
       boxShadow: {
-        'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.3)',
-        'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.3)',
-        'fintech-card': '0 20px 40px -15px rgba(0, 0, 0, 0.5)',
+        'light-card': '0 10px 30px -5px rgba(43, 35, 21, 0.06), 0 4px 12px -2px rgba(43, 35, 21, 0.04)',
+        'light-glow': '0 0 25px -5px rgba(5, 150, 105, 0.15)',
       }
     },
   },

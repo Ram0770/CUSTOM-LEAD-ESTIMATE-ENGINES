@@ -78,9 +78,9 @@ export default function LeadsTable() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-12 text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-emerald-400 mr-3" />
-        <span className="font-semibold text-sm">Loading Customer Leads...</span>
+      <div className="flex items-center justify-center p-12 text-slate-600 font-semibold">
+        <Loader2 className="w-8 h-8 animate-spin text-emerald-600 mr-3" />
+        <span>Loading Customer Leads...</span>
       </div>
     );
   }
@@ -88,15 +88,15 @@ export default function LeadsTable() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 zippay-card p-6 rounded-3xl border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 zippay-card p-6 rounded-3xl border-stone-300">
         <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <div className="p-3 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-300">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-white tracking-tight">Customer Submissions</h2>
-            <p className="text-xs text-slate-400 font-medium">
-              Total Leads Captured: <strong className="text-emerald-400">{leads.length}</strong>
+            <h2 className="text-xl font-black text-slate-900 tracking-tight">Customer Submissions</h2>
+            <p className="text-xs text-slate-600 font-semibold">
+              Total Leads Captured: <strong className="text-emerald-700">{leads.length}</strong>
             </p>
           </div>
         </div>
@@ -109,24 +109,24 @@ export default function LeadsTable() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search name, email, or phone..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white text-xs font-bold focus:outline-none focus:border-emerald-400 placeholder:text-slate-600"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-stone-300 text-slate-900 text-xs font-bold focus:outline-none focus:border-emerald-600 placeholder:text-slate-400 shadow-sm"
           />
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center gap-3 text-rose-300 text-xs font-bold">
-          <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-300 flex items-center gap-3 text-rose-800 text-xs font-bold">
+          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Leads Table Container */}
-      <div className="zippay-card rounded-3xl border-white/10 overflow-hidden shadow-2xl">
+      <div className="zippay-card rounded-3xl border-stone-300 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/80 border-b border-white/10 text-[11px] font-extrabold uppercase text-slate-400 tracking-wider">
+              <tr className="bg-stone-100 border-b border-stone-300 text-[11px] font-extrabold uppercase text-slate-700 tracking-wider">
                 <th className="py-4 px-6">Customer</th>
                 <th className="py-4 px-6">Contact Info</th>
                 <th className="py-4 px-6">Estimate Range</th>
@@ -135,10 +135,10 @@ export default function LeadsTable() {
                 <th className="py-4 px-6 text-right">Answers</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-xs">
+            <tbody className="divide-y divide-stone-200 text-xs">
               {filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-12 text-slate-400 font-medium">
+                  <td colSpan="6" className="text-center py-12 text-slate-500 font-semibold">
                     No customer leads match your search query.
                   </td>
                 </tr>
@@ -149,23 +149,23 @@ export default function LeadsTable() {
                     <React.Fragment key={lead._id}>
                       <tr 
                         onClick={() => toggleExpand(lead._id)}
-                        className={`hover:bg-white/[0.03] transition-colors cursor-pointer ${
-                          isExpanded ? 'bg-white/[0.04]' : ''
+                        className={`hover:bg-stone-50/80 transition-colors cursor-pointer ${
+                          isExpanded ? 'bg-stone-100/60' : 'bg-white'
                         }`}
                       >
                         {/* Name */}
-                        <td className="py-4 px-6 font-extrabold text-white">
+                        <td className="py-4 px-6 font-black text-slate-900">
                           <span>{lead.name}</span>
                         </td>
 
                         {/* Contact */}
-                        <td className="py-4 px-6 text-slate-300">
+                        <td className="py-4 px-6 text-slate-700">
                           <div className="space-y-1">
-                            <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
-                              <Phone className="w-3.5 h-3.5 text-slate-400" />
+                            <div className="flex items-center gap-1.5 text-slate-900 font-extrabold">
+                              <Phone className="w-3.5 h-3.5 text-slate-500" />
                               <span>{lead.phone}</span>
                             </div>
-                            <div className="flex items-center gap-1.5 text-slate-400">
+                            <div className="flex items-center gap-1.5 text-slate-600 font-medium">
                               <Mail className="w-3.5 h-3.5 text-slate-400" />
                               <span>{lead.email}</span>
                             </div>
@@ -173,12 +173,12 @@ export default function LeadsTable() {
                         </td>
 
                         {/* Estimate Range */}
-                        <td className="py-4 px-6 font-black text-emerald-400 text-sm">
+                        <td className="py-4 px-6 font-black text-emerald-700 text-sm">
                           {formatCurrency(lead.estimate_low)} – {formatCurrency(lead.estimate_high)}
                         </td>
 
                         {/* Date */}
-                        <td className="py-4 px-6 text-slate-400 font-medium">
+                        <td className="py-4 px-6 text-slate-600 font-semibold">
                           <div className="flex items-center gap-1.5">
                             <Calendar className="w-3.5 h-3.5 text-slate-500" />
                             <span>{formatDate(lead.captured_at)}</span>
@@ -187,7 +187,7 @@ export default function LeadsTable() {
 
                         {/* Config Version */}
                         <td className="py-4 px-6">
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
                             v{lead.config_version}
                           </span>
                         </td>
@@ -200,35 +200,35 @@ export default function LeadsTable() {
                               e.stopPropagation();
                               toggleExpand(lead._id);
                             }}
-                            className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 transition-colors border border-white/10"
+                            className="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 transition-colors border border-stone-300"
                           >
-                            {isExpanded ? <ChevronUp className="w-4 h-4 text-emerald-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                            {isExpanded ? <ChevronUp className="w-4 h-4 text-emerald-700" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
                           </button>
                         </td>
                       </tr>
 
                       {/* EXPANDABLE ROW DETAILS */}
                       {isExpanded && (
-                        <tr className="bg-slate-950/90 border-b border-white/10">
+                        <tr className="bg-stone-50 border-b border-stone-300">
                           <td colSpan="6" className="p-6">
-                            <div className="p-6 rounded-2xl bg-slate-900/90 border border-white/10 space-y-4">
-                              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                                <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                            <div className="p-6 rounded-2xl bg-white border border-stone-300 space-y-4 shadow-sm">
+                              <div className="flex items-center justify-between border-b border-stone-200 pb-3">
+                                <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-2">
                                   <FileText className="w-4 h-4" />
                                   Submitted Raw Answers (Config Version #{lead.config_version})
                                 </h4>
-                                <span className="text-[11px] text-slate-500 font-mono">
+                                <span className="text-[11px] text-slate-500 font-mono font-bold">
                                   Lead ID: {lead._id}
                                 </span>
                               </div>
 
                               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                                 {Object.entries(lead.answers || {}).map(([key, val]) => (
-                                  <div key={key} className="p-3.5 rounded-xl bg-slate-950 border border-white/5 space-y-1">
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block truncate">
+                                  <div key={key} className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+                                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block truncate">
                                       {key.replace(/_/g, ' ')}
                                     </span>
-                                    <span className="text-sm font-extrabold text-white block truncate">
+                                    <span className="text-sm font-black text-slate-900 block truncate">
                                       {String(val)}
                                     </span>
                                   </div>
